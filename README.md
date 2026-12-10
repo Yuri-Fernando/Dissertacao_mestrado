@@ -32,20 +32,25 @@ Observações sobre os códigos:
 
 Fluxo dos notebooks:
 
-```text
-Dados de geração elétrica (ONS) + emissões (IEMA)
-        ↓
-Concatenação — apenas usinas termelétricas, 2020 a 2023
-        ↓
-Regressão não linear por mínimos quadrados (Pyomo + solver Ipopt)
-        ↓
-Coeficientes da função de emissão de CO₂
-        ├─ Métricas de erro: MSE (adotada), MSRE e MAPE (exploratórias)
-        ├─ Gráficos de geração e emissão de CO₂
-        └─ Rede neural ilustrativa (TensorFlow/Keras) + gráfico 3D camada/neurônio
-        ↓
-Validação: regressão ajustada em 2020–2021 aplicada a 2022 (calculado × real, erro relativo)
+```mermaid
+flowchart TB
+    dados["Geração elétrica (ONS)<br/>+ emissões (IEMA)"] --> conc["Concatenação<br/>termelétricas 2020–2023"]
+    conc --> reg["Regressão não linear<br/>Pyomo + Ipopt"]
+    reg --> coef["Coeficientes da função<br/>de emissão de CO₂"]
+    coef --> met["Métricas de erro<br/>MSE, MSRE, MAPE"]
+    coef --> graf["Gráficos de geração<br/>e emissão de CO₂"]
+    coef --> rn["Rede neural ilustrativa<br/>+ gráfico 3D"]
+    coef --> val["Validação<br/>ajuste 2020–2021 em 2022"]
 ```
+
+- **Dados:** geração elétrica (ONS) + emissões (IEMA).
+- **Concatenação:** apenas usinas termelétricas, 2020 a 2023.
+- **Regressão:** não linear por mínimos quadrados (Pyomo + solver Ipopt) → coeficientes da função de emissão de CO₂.
+- **Métricas de erro:** MSE (adotada), MSRE e MAPE (exploratórias).
+- **Gráficos** de geração e emissão de CO₂.
+- **Rede neural ilustrativa** (TensorFlow/Keras) + gráfico 3D camada/neurônio.
+- **Validação:** regressão ajustada em 2020–2021 aplicada a 2022 (calculado × real, erro relativo).
+
 
 | Notebook | Papel (conforme as observações acima) |
 |---|---|
