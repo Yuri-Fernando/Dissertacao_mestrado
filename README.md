@@ -33,7 +33,7 @@ Observações sobre os códigos:
 Fluxo dos notebooks:
 
 ```mermaid
-flowchart TB
+flowchart LR
     dados["Geração elétrica (ONS)<br/>+ emissões (IEMA)"] --> conc["Concatenação<br/>termelétricas 2020–2023"]
     conc --> reg["Regressão não linear<br/>Pyomo + Ipopt"]
     reg --> coef["Coeficientes da função<br/>de emissão de CO₂"]
@@ -138,15 +138,15 @@ Depois, abrir os notebooks no Jupyter (por exemplo, [`Codigo_final.ipynb`](Codig
 
 ```text
 Dissertacao_mestrado/
-├── Codigo_Yuri.ipynb        # Yuri (1) — base do código
-├── Codigo_Yuri (2).ipynb    # rede neural e gráfico 3D camada/neurônio
-├── Codigo_Yuri_IA2.ipynb    # IA_2 — primeiro teste com banco de dados
-├── Testes.ipynb             # testes e falhas com MSRE e MAPE
-├── Codigo_final.ipynb       # regressão final, validação em 2022
-└── README.md
+├── Codigo_Yuri.ipynb       # Yuri (1) — base do código
+├── Codigo_Yuri (2).ipynb   # rede neural e gráfico 3D camada/neurônio
+├── Codigo_Yuri_IA2.ipynb   # IA_2 — primeiro teste com banco de dados
+├── Testes.ipynb            # testes e falhas com MSRE e MAPE
+├── Codigo_final.ipynb      # regressão final, validação em 2022
+└── LICENSE · README.md
 ```
 
-Os dados da ONS e do IEMA não são versionados; precisam ser baixados das fontes originais.
+Não versionado: os dados do ONS e do IEMA, que precisam ser baixados das fontes originais (não há `.gitignore`; os arquivos simplesmente não foram adicionados).
 
 ---
 
